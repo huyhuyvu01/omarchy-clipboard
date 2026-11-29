@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // A cursor-positioned host for the same content used by the bar panel.
@@ -61,8 +62,8 @@ PanelWindow {
     y: Math.max(root.margin, Math.min(root.cursorPosition.y - Style.space(30), root.height - height - root.margin))
     width: root.contentWidth
     height: root.contentHeight
-    color: Color.popups.background
-    borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+    color: Commons.Color.popups.background
+    borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
     padding: Style.spacing.popupPadding
     radius: Style.cornerRadius
 
