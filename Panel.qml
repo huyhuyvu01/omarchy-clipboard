@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ClipboardHistory.js" as ClipboardHistory
 
@@ -25,8 +26,8 @@ Panel {
   readonly property string omarchyPath: Quickshell.env("OMARCHY_PATH") || "/usr/share/omarchy"
   readonly property string historyPath: Quickshell.env("HOME") + "/.local/state/omarchy/clipboard-history.json"
   readonly property int maxResults: Math.max(10, Math.min(150, Number(setting("maxResults", 50)) || 50))
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color accent: Color.accent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color accent: Commons.Color.accent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -478,12 +479,12 @@ Panel {
                 radius: Style.cornerRadius
                 opacity: row.selected || rowArea.containsMouse || deleteArea.containsMouse ? 1 : 0
                 color: deleteArea.containsMouse
-                  ? Style.hoverFillFor(Color.urgent, Color.urgent) : "transparent"
+                  ? Style.hoverFillFor(Commons.Color.urgent, Commons.Color.urgent) : "transparent"
 
                 Text {
                   anchors.centerIn: parent
                   text: "󰆴"
-                  color: deleteArea.containsMouse ? Color.urgent : root.dim
+                  color: deleteArea.containsMouse ? Commons.Color.urgent : root.dim
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.caption
                 }
@@ -571,7 +572,7 @@ Panel {
         anchors.fill: parent
         visible: root.clearConfirmOpen
         z: 20
-        color: Color.popups.background
+        color: Commons.Color.popups.background
 
         MouseArea { anchors.fill: parent }
 
@@ -636,7 +637,7 @@ Panel {
               width: Style.space(88)
               height: Style.space(30)
               radius: Style.cornerRadius
-              color: confirmArea.containsMouse ? Color.urgent : Style.normalFillFor(Color.urgent)
+              color: confirmArea.containsMouse ? Commons.Color.urgent : Style.normalFillFor(Commons.Color.urgent)
 
               Text {
                 anchors.centerIn: parent
